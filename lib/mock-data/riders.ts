@@ -1,0 +1,117 @@
+import type { Rider } from '@/lib/types/api'
+
+export const mockRiders: Rider[] = [
+  {
+    id: 'rider-1',
+    name: 'Dawit Haile',
+    phone: '+251911111111',
+    email: 'dawit@atisure.com',
+    status: 'busy',
+    vehicleType: 'motorcycle',
+    vehiclePlate: 'AA-12345',
+    currentLat: 9.0192,
+    currentLng: 38.7525,
+    rating: 4.8,
+    totalDeliveries: 1250,
+    todayDeliveries: 8,
+    earnings: 125000,
+    todayEarnings: 1200,
+    joinedAt: '2023-06-15T00:00:00Z',
+    lastActive: '2024-01-29T09:30:00Z',
+  },
+  {
+    id: 'rider-2',
+    name: 'Mulugeta Alemu',
+    phone: '+251922222222',
+    email: 'mulugeta@atisure.com',
+    status: 'busy',
+    vehicleType: 'motorcycle',
+    vehiclePlate: 'AA-23456',
+    currentLat: 9.0054,
+    currentLng: 38.7636,
+    rating: 4.6,
+    totalDeliveries: 980,
+    todayDeliveries: 6,
+    earnings: 98000,
+    todayEarnings: 900,
+    joinedAt: '2023-08-20T00:00:00Z',
+    lastActive: '2024-01-29T09:25:00Z',
+  },
+  {
+    id: 'rider-3',
+    name: 'Tesfaye Mengistu',
+    phone: '+251933333333',
+    email: 'tesfaye@atisure.com',
+    status: 'available',
+    vehicleType: 'motorcycle',
+    vehiclePlate: 'AA-34567',
+    currentLat: 9.0227,
+    currentLng: 38.7468,
+    rating: 4.9,
+    totalDeliveries: 1500,
+    todayDeliveries: 10,
+    earnings: 150000,
+    todayEarnings: 1500,
+    joinedAt: '2023-03-10T00:00:00Z',
+    lastActive: '2024-01-29T09:00:00Z',
+  },
+  {
+    id: 'rider-4',
+    name: 'Biniam Tadesse',
+    phone: '+251944444444',
+    email: 'biniam@atisure.com',
+    status: 'available',
+    vehicleType: 'bicycle',
+    rating: 4.5,
+    totalDeliveries: 450,
+    todayDeliveries: 4,
+    earnings: 45000,
+    todayEarnings: 600,
+    joinedAt: '2023-11-01T00:00:00Z',
+    lastActive: '2024-01-29T08:45:00Z',
+  },
+  {
+    id: 'rider-5',
+    name: 'Henok Gebre',
+    phone: '+251955555555',
+    email: 'henok@atisure.com',
+    status: 'on_break',
+    vehicleType: 'motorcycle',
+    vehiclePlate: 'AA-56789',
+    rating: 4.7,
+    totalDeliveries: 820,
+    todayDeliveries: 5,
+    earnings: 82000,
+    todayEarnings: 750,
+    joinedAt: '2023-07-25T00:00:00Z',
+    lastActive: '2024-01-29T09:10:00Z',
+  },
+  {
+    id: 'rider-6',
+    name: 'Yared Solomon',
+    phone: '+251966666666',
+    email: 'yared@atisure.com',
+    status: 'offline',
+    vehicleType: 'car',
+    vehiclePlate: 'AA-67890',
+    rating: 4.4,
+    totalDeliveries: 650,
+    todayDeliveries: 0,
+    earnings: 65000,
+    todayEarnings: 0,
+    joinedAt: '2023-09-15T00:00:00Z',
+    lastActive: '2024-01-28T18:00:00Z',
+  },
+]
+
+export function getAvailableRiders(): Rider[] {
+  return mockRiders.filter(rider => rider.status === 'available')
+}
+
+export function getBusyRiders(): Rider[] {
+  return mockRiders.filter(rider => rider.status === 'busy')
+}
+
+export function getOnlineRiders(): Rider[] {
+  return mockRiders.filter(rider => ['available', 'busy', 'on_break'].includes(rider.status))
+}
